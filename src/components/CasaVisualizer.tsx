@@ -339,7 +339,7 @@ export default function CasaVisualizer({ activeStep }: CasaVisualizerProps) {
         {/* Workflow Info Alert */}
         <div className="p-3 rounded-lg bg-[#111a2e]/50 border border-[#17243A]/60 flex items-center gap-3">
           <div className="w-6 h-6 rounded-md bg-[#F47B20]/10 text-[#F47B20] flex items-center justify-center shrink-0">
-            <Zap className="w-3.5 h-3.5 animate-bounce" />
+            <Zap className="w-3.5 h-3.5 animate-pulse" />
           </div>
           <p className="text-[11px] text-left text-gray-400 font-sans leading-normal">
             <b>Zéro action manuelle :</b> Dès la soumission reçue, l'IA trie, calcule les prix, planifie l'itinéraire et envoie le devis directement au client final.

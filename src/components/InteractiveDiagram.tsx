@@ -334,7 +334,7 @@ export default function InteractiveDiagram({
       num: "4",
       title: "Classement Administratif",
       icon: Bot,
-      color: "from-violet-500 to-purple-600",
+      color: "from-[#F47B20] to-[#FF914D]",
       irritant: {
         label: "Double Saisie (AVANT)",
         desc: "Perte de temps constante à télécharger des fichiers, les renommer à la main et les classer dans Google Drive."
@@ -809,7 +809,7 @@ export default function InteractiveDiagram({
                     <div className="p-3 rounded-lg bg-[#070b14] border border-[#17243A]/50 col-span-2 sm:col-span-1">
                       <span className="text-[11px] text-gray-500 block">ALERTES EN COURS</span>
                       <span className="text-sm font-bold text-red-500 block mt-1 flex items-center gap-1.5">
-                        <AlertTriangle className="w-3.5 h-3.5 text-red-500 animate-bounce" />
+                        <AlertTriangle className="w-3.5 h-3.5 text-red-500 animate-pulse" />
                         <span>1 Active</span>
                       </span>
                     </div>

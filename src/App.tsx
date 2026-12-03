@@ -489,7 +489,7 @@ export default function App() {
       
       {/* Dynamic Toast Notification */}
       {showNotification && (
-        <div className="fixed top-24 right-4 sm:right-8 z-50 animate-bounce flex items-center gap-3 bg-[#17243A] border border-[#F47B20] text-white px-5 py-3.5 rounded-xl shadow-2xl shadow-black max-w-sm">
+        <div className="fixed top-24 right-4 sm:right-8 z-50 animate-toast-in flex items-center gap-3 bg-[#17243A] border border-[#F47B20] text-white px-5 py-3.5 rounded-xl shadow-2xl shadow-black max-w-sm">
           <div className="w-2.5 h-2.5 rounded-full bg-[#F47B20] animate-ping"></div>
           <p className="text-xs font-mono">{notificationMsg}</p>
         </div>
@@ -516,7 +516,7 @@ export default function App() {
             </div>
 
             <h1 className="text-[2.5rem] sm:text-5xl lg:text-[3.5rem] font-display font-bold tracking-tight text-white leading-[1.1]">
-              Quand <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F47B20] to-orange-400">travailler plus fort</span> ne suffit plus.
+              Quand <span className="text-[#F47B20]">travailler plus fort</span> ne suffit plus.
             </h1>
 
             <p className="text-base sm:text-lg text-gray-400 leading-relaxed max-w-xl font-sans">
@@ -717,7 +717,7 @@ export default function App() {
           <div className="lg:col-span-5 space-y-6">
             <span className="text-xs font-mono tracking-widest text-[#F47B20] uppercase font-semibold">Le diagnostic réel</span>
             <h2 className="text-3xl sm:text-4xl font-display font-bold text-white tracking-tight">
-              Le problème n'est pas les outils. <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#F47B20] to-orange-400">C'est la façon dont ils travaillent ensemble.</span>
+              Le problème n'est pas les outils. <span className="text-[#F47B20]">C'est la façon dont ils travaillent ensemble.</span>
             </h2>
             <p className="text-gray-400 text-sm sm:text-base leading-relaxed">
               Plus de logiciels ne veut pas dire plus d’efficacité. Sans structure, l’information reste éparpillée entre Excel, les courriels et les conversations.
