@@ -6,13 +6,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peinture Novamur — Analyse des processus (soumission & facturation)</title>
 <style>
-:root{--bg:#F4F0E9;--ink:#14212E;--muted:#5D6C7A;--line:#DCD4C6;--orange:#F47B20;--card:#FFFFFF;--soft:#FBF8F3}
+:root{--bg:#F5F1EA;--ink:#111A2E;--muted:#5D6C7A;--line:#DCD4C6;--orange:#F47B20;--card:#FFFFFF;--soft:#FBF8F3}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Inter","Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Inter","Helvetica Neue",Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
 .top{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.brand{font-weight:800;color:var(--ink);letter-spacing:.18em}
+.brand{font-weight:800;color:var(--ink);letter-spacing:.18em;display:flex;align-items:center;gap:10px}
+.logo{height:30px;width:30px;border-radius:7px;display:block}
+.client{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--orange);border-radius:14px;padding:16px 20px}
+.cmark{width:44px;height:44px;border-radius:10px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;letter-spacing:.04em;flex:none}
+.cname{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+.cmeta{font-size:13.5px;color:var(--muted);margin-top:2px}
+.ctags{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.ctags span{font-size:11.5px;font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:5px 11px;color:var(--ink);white-space:nowrap}
 .brand i{font-style:normal;color:var(--orange)}
 .hero{padding:60px 0 8px}
 .eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--orange);font-weight:800}
@@ -37,7 +44,7 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
 .state{display:none}.state.on{display:block}
 .diagram-wrap{position:relative;background:#fff}
 .viewport{overflow-x:auto;overflow-y:hidden;padding:6px 0;cursor:grab}
-.viewport svg{height:430px;width:auto;max-width:none !important;display:block;margin:0 auto}
+.viewport svg{height:560px;width:auto;max-width:none !important;display:block;margin:0 auto}
 .hint{position:absolute;right:14px;top:12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8E9BA8;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:4px 10px;pointer-events:none}
 .notes{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;padding:20px 26px 24px;border-top:1px solid var(--line);background:var(--soft)}
 .notes h3{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
@@ -51,19 +58,32 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
 .dot{width:14px;height:14px;border-radius:4px;border:1.5px solid;display:inline-block}
 .foot{margin:44px 0 60px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
 .foot b{color:var(--ink)}
-@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr}.viewport svg{height:360px}}
+@media (max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr}.viewport svg{height:420px}}
 @media print{.toggle,.hint{display:none}.state{display:block !important}.viewport{overflow:visible}.viewport svg{height:auto;max-width:100% !important}section.proc{page-break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="brand">HUVI<i>·</i>OPTIMISATION</div>
+    <div class="brand"><img src="data:image/png;base64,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" alt="HUVI Optimisation" class="logo"><span>HUVI<i>·</i>OPTIMISATION</span></div>
     <div>Analyse des processus — document de travail — 16 déc. 2026</div>
   </div>
 
   <header class="hero">
-    <div class="eyebrow">Peinture Novamur inc. — mandat DL40</div>
+    <div class="client">
+      <div class="cmark">PN</div>
+      <div class="cid">
+        <div class="cname">Peinture Novamur Inc.</div>
+        <div class="cmeta">Peinture intérieure &amp; extérieure — résidentiel &amp; commercial · Montréal (Qc)</div>
+      </div>
+      <div class="ctags">
+        <span>5 employés de terrain</span>
+        <span>5-10 soumissions / semaine</span>
+        <span>20-40 factures / mois</span>
+        <span>Mandat DL40</span>
+      </div>
+    </div>
+    <div class="eyebrow" style="margin-top:44px">Analyse des processus — mandat DL40</div>
     <h1>Soumission &amp;<br><em>facturation</em></h1>
     <p class="sub">Ce qui se passe aujourd'hui, et le processus cible. Deux processus, un même objectif : que tout parte d'Airtable.</p>
     <div class="kpis">
@@ -211,7 +231,7 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
 
   <div class="foot">
     <div><b>HUVI Optimisation</b> — automatisation, structure opérationnelle et systèmes d'entreprise</div>
-    <div>huvioptimisation.com · document de travail v0.2</div>
+    <div>huvioptimisation.com · document de travail v0.3</div>
   </div>
 </div>
 
