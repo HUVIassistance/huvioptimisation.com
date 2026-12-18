@@ -60,8 +60,11 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 0 rgba(20,33,46,.03)}
 .state{display:none}.state.on{display:block}
 .diagram-wrap{position:relative;background:#fff}
-.viewport{overflow:auto;max-height:640px;padding:6px 0;cursor:grab}
-.viewport svg{height:auto;width:auto;max-width:none !important;display:block;margin:0 auto}
+.viewport{overflow:auto;padding:10px 0;cursor:zoom-in}
+.viewport.zoom{cursor:zoom-out;max-height:85vh}
+.viewport svg{height:auto;width:100%;max-width:100% !important;display:block;margin:0 auto}
+.viewport.zoom svg{width:auto;max-width:none !important}
+.viewport .cluster-label span,.viewport .cluster-label p{font-weight:700}
 .viewport pre.mermaid{margin:0;padding:0;background:transparent;text-align:center;font-size:0}
 .viewport pre.mermaid:not([data-processed]){opacity:0}
 .hint{position:absolute;right:14px;top:12px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#8E9BA8;background:rgba(255,255,255,.9);border:1px solid var(--line);border-radius:999px;padding:4px 10px;pointer-events:none}
@@ -248,7 +251,7 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
     classDef perte fill:#D3455B,stroke:#D3455B,color:#FFFFFF
     classDef decision fill:#fdf3d3,stroke:#E8833A,color:#293845,stroke-dasharray:5 5
 </pre></div>
-          <span class="hint">glisser pour voir →</span>
+          <span class="hint">cliquer pour agrandir</span>
         </div>
         <div class="notes">
           <div>
@@ -382,7 +385,7 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
     classDef perte fill:#D3455B,stroke:#D3455B,color:#FFFFFF
     classDef decision fill:#fdf3d3,stroke:#E8833A,color:#293845,stroke-dasharray:5 5
 </pre></div>
-          <span class="hint">glisser pour voir →</span>
+          <span class="hint">cliquer pour agrandir</span>
         </div>
         <div class="notes">
           <div>
@@ -495,7 +498,7 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
     classDef jalon fill:#207868,stroke:#207868,color:#FFFFFF
     classDef decision fill:#fdf3d3,stroke:#E8833A,color:#293845,stroke-dasharray:5 5
 </pre></div>
-          <span class="hint">glisser pour voir →</span>
+          <span class="hint">cliquer pour agrandir</span>
         </div>
         <div class="notes">
           <div>
@@ -601,7 +604,7 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
     classDef perte fill:#D3455B,stroke:#D3455B,color:#FFFFFF
     classDef decision fill:#fdf3d3,stroke:#E8833A,color:#293845,stroke-dasharray:5 5
 </pre></div>
-          <span class="hint">glisser pour voir →</span>
+          <span class="hint">cliquer pour agrandir</span>
         </div>
         <div class="notes">
           <div>
@@ -637,7 +640,7 @@ h2{font-size:32px;margin:6px 0 4px;letter-spacing:-.02em}
 
   <div class="foot">
     <div><b>HUVI Optimisation</b> — automatisation, structure opérationnelle et systèmes d'entreprise</div>
-    <div>huvioptimisation.com · document de travail — v1.1 · 17 décembre 2026</div>
+    <div>huvioptimisation.com · document de travail — v1.2 · 17 décembre 2026</div>
   </div>
 </div>
 
@@ -671,6 +674,7 @@ document.querySelectorAll('.toggle').forEach(t => {
   });
 });
 window.addEventListener('beforeprint', () => document.querySelectorAll('.state').forEach(s => renderState(s)));
+document.querySelectorAll('.viewport').forEach(v => v.addEventListener('click', () => v.classList.toggle('zoom')));
 </script>
 </body>
 </html>
